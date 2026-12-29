@@ -1,0 +1,16 @@
+{
+  "name": "dark-reset-license-server",
+  "private": true,
+  "version": "2.8.1",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply darkrest --local",
+    "migrate:remote": "wrangler d1 migrations apply darkrest --remote",
+    "test": "node --experimental-sqlite --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

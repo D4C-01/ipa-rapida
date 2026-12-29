@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.log
+respaldos/
+*.sql.bak
+
+.darkreset-auth/
+DARK_RESET_Cloudflare/

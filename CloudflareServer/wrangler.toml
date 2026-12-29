@@ -1,0 +1,13 @@
+name = "darkrest-api-v2"
+main = "src/index.js"
+compatibility_date = "2026-11-20"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "darkrest"
+database_id = "da7e4c5b-2a1d-4110-8ca3-ad1376a7cada"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["0 3 * * *"]

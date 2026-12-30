@@ -93,6 +93,7 @@
 		3105E21A /* FileReplaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105E11A /* FileReplaceView.swift */; };
 		3105E21B /* GestaltCardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105E11B /* GestaltCardsView.swift */; };
 		3105E21C /* AppVersionComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105E11C /* AppVersionComparison.swift */; };
+		3106U101 /* AppUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3106U100 /* AppUpdateChecker.swift */; };
 		3105F200 /* wallpaper_zip.c in Sources */ = {isa = PBXBuildFile; fileRef = 3105F100 /* wallpaper_zip.c */; };
 		3105F201 /* WallpaperLabModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105F102 /* WallpaperLabModels.swift */; };
 		3105F202 /* SecureZIPArchive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3105F103 /* SecureZIPArchive.swift */; };
@@ -192,8 +193,7 @@
 		3106W923 /* IOSurfaceUAFProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3106W924 /* IOSurfaceUAFProbe.swift */; };
 		3106W925 /* IOSurfaceUAFRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3106W926 /* IOSurfaceUAFRunner.swift */; };
 		3106W931 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3106W930 /* IOKit.framework */; };
-		4AA1FB136E432D149160504E /* BundledPatches in Resources */ = {isa = PBXBuildFile; fileRef = 4AA1FB136E432D149160504F /* BundledPatches */; };
-		SXEX0201 /* LicenseActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SXEX0101 /* LicenseActivationView.swift */; };
+				SXEX0201 /* LicenseActivationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SXEX0101 /* LicenseActivationView.swift */; };
 		SXEX0202 /* FiladelfiaHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SXEX0102 /* FiladelfiaHomeView.swift */; };
 /* End PBXBuildFile section */
 
@@ -301,6 +301,7 @@
 		3105E11A /* FileReplaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileReplaceView.swift; sourceTree = "<group>"; };
 		3105E11B /* GestaltCardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestaltCardsView.swift; sourceTree = "<group>"; };
 		3105E11C /* AppVersionComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersionComparison.swift; sourceTree = "<group>"; };
+		3106U100 /* AppUpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateChecker.swift; sourceTree = "<group>"; };
 		3105F100 /* wallpaper_zip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = wallpaper_zip.c; sourceTree = "<group>"; };
 		3105F101 /* wallpaper_zip.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wallpaper_zip.h; sourceTree = "<group>"; };
 		3105F102 /* WallpaperLabModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperLabModels.swift; sourceTree = "<group>"; };
@@ -406,8 +407,7 @@
 		3106W924 /* IOSurfaceUAFProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSurfaceUAFProbe.swift; sourceTree = "<group>"; };
 		3106W926 /* IOSurfaceUAFRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSurfaceUAFRunner.swift; sourceTree = "<group>"; };
 		3106W930 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
-		4AA1FB136E432D149160504F /* BundledPatches */ = {isa = PBXFileReference; lastKnownFileType = folder; name = BundledPatches; path = ThreeOneOSSix/BundledPatches; sourceTree = SOURCE_ROOT; };
-		SXEX0101 /* LicenseActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseActivationView.swift; sourceTree = "<group>"; };
+				SXEX0101 /* LicenseActivationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LicenseActivationView.swift; sourceTree = "<group>"; };
 		SXEX0102 /* FiladelfiaHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiladelfiaHomeView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -440,8 +440,7 @@
 				3105A020 /* App.swift */,
 				3105A021 /* ContentView.swift */,
 				3105A403 /* exploit */,
-				4AA1FB136E432D149160504F /* BundledPatches */,
-				3105A404 /* views */,
+								3105A404 /* views */,
 				3105A405 /* helpers */,
 				3105A406 /* kexploit */,
 				3106W032 /* ThreeOneOSSix.entitlements */,
@@ -606,6 +605,7 @@
 				3105E116 /* ActivityHistory.swift */,
 				3105E117 /* AltStoreSourceAdapter.swift */,
 				3105E11C /* AppVersionComparison.swift */,
+				3106U100 /* AppUpdateChecker.swift */,
 				3106G103 /* GestaltPlistMerge.swift */,
 				3106G102 /* GestaltValueParser.swift */,
 				3106G101 /* IdentityComparator.swift */,
@@ -750,8 +750,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3105D511 /* design.json in Resources */,
-				4AA1FB136E432D149160504E /* BundledPatches in Resources */,
-				3105A211 /* Assets.xcassets in Resources */,
+								3105A211 /* Assets.xcassets in Resources */,
 				3105A228 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -852,6 +851,7 @@
 				3105E21A /* FileReplaceView.swift in Sources */,
 				3105E21B /* GestaltCardsView.swift in Sources */,
 				3105E21C /* AppVersionComparison.swift in Sources */,
+				3106U101 /* AppUpdateChecker.swift in Sources */,
 				3105E207 /* AppCardList.swift in Sources */,
 				3105F200 /* wallpaper_zip.c in Sources */,
 				3105F201 /* WallpaperLabModels.swift in Sources */,

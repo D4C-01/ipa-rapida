@@ -1,4 +1,0 @@
-Paquetes privados de ejemplo: Aim Drag y Aim Body.
-Sube estos archivos desde /admin > Actualizar parches, sin compartir este directorio.
-Para Aim Neck, Antenna, Aim Chest y Magic debes agregar tus archivos .ekpatch cuando los tengas.
-NO publiques el ZIP administrativo.

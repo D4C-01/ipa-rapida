@@ -29,6 +29,7 @@
 "onboarding.versions_footer" = "이 기기: iOS %@ (%@)";
 "onboarding.install_message" = "iOS 26.7+ 및 27.x에서 FILADELFIA는 worse_query를 사용합니다. App Group 권한이 필요합니다. AltStore, SideStore 또는 Sideloadly로 서명하거나(무료 Apple ID로 가능), App Groups가 포함된 명시적 App ID를 사용하세요.";
 "onboarding.install_footer" = "계속하기 전에 탈옥되지 않은 기기에서 지원되는 인증서를 사용하세요.";
+"onboarding.start" = "시작";
 "dashboard.exploit_access" = "익스플로잇 접근";
 "dashboard.ready_to_edit" = "편집 준비 완료";
 "dashboard.request_failed" = "요청 실패";

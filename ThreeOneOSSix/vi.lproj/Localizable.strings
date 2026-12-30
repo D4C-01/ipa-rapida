@@ -32,6 +32,7 @@
 "onboarding.versions_footer" = "Thiết bị này: iOS %@ (%@)";
 "onboarding.install_message" = "FILADELFIA dùng worse_query trên iOS 26.7+ và 27.x. Cần App Group entitlement: ký bằng AltStore, SideStore hoặc Sideloadly (Apple ID miễn phí là đủ), hoặc App ID rõ ràng có App Groups.";
 "onboarding.install_footer" = "Hãy dùng chứng chỉ được hỗ trợ trên thiết bị chưa jailbreak trước khi tiếp tục.";
+"onboarding.start" = "Bắt đầu";
 
 "dashboard.exploit_access" = "Quyền exploit";
 "dashboard.ready_to_edit" = "Sẵn sàng chỉnh sửa";

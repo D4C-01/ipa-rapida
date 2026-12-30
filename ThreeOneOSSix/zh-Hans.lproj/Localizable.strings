@@ -32,6 +32,7 @@
 "onboarding.versions_footer" = "本设备：iOS %@（%@）";
 "onboarding.install_message" = "FILADELFIA 在 iOS 26.7+ 与 27.x 上使用 worse_query，需要 App Group entitlement：用 AltStore、SideStore 或 Sideloadly 签名（免费 Apple ID 即可），或使用带 App Groups 的显式 App ID。";
 "onboarding.install_footer" = "继续前，请在未越狱的设备上使用受支持的证书。";
+"onboarding.start" = "开始";
 
 "dashboard.exploit_access" = "漏洞利用权限";
 "dashboard.ready_to_edit" = "可以编辑";

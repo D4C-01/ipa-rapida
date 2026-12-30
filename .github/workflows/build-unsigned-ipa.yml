@@ -35,8 +35,10 @@ jobs:
       - name: Package unsigned IPA
         run: |
           APP="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/3106.app"
+          test -d "$APP" || { echo "App bundle not found: $APP" >&2; exit 1; }
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP/Info.plist")
+          echo "Building version $VERSION ($BUILD)"
           mkdir Payload
           cp -R "$APP" Payload/
           zip -qry "3106-${VERSION}-unsigned.ipa" Payload

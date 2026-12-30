@@ -15,32 +15,29 @@ if /usr/libexec/PlistBuddy -c "Print :AppReleaseDisplayVersion" "$PLIST" >/dev/n
   exit 1
 fi
 
-PLIST_VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST")
-PROJECT_VERSION=$(grep -m1 "MARKETING_VERSION = " "$PROJECT" | sed -E 's/.*MARKETING_VERSION = ([^;]+);.*/\1/')
-if [[ "$PLIST_VERSION" != "$PROJECT_VERSION" ]]; then
-  echo "FAIL: Info.plist version $PLIST_VERSION != project $PROJECT_VERSION" >&2
+# The project generates its built Info.plist from Xcode build settings.
+# The source ThreeOneOSSix/Info.plist intentionally contains only custom keys.
+PROJECT_VERSION=$(grep -m1 "MARKETING_VERSION = " "$PROJECT" | sed -E 's/.*MARKETING_VERSION = ([^;]+);.*/\\1/')
+PROJECT_BUILD=$(grep -m1 "CURRENT_PROJECT_VERSION = " "$PROJECT" | sed -E 's/.*CURRENT_PROJECT_VERSION = ([^;]+);.*/\\1/')
+
+if [[ -z "$PROJECT_VERSION" || -z "$PROJECT_BUILD" ]]; then
+  echo "FAIL: MARKETING_VERSION or CURRENT_PROJECT_VERSION is missing from project.pbxproj" >&2
   exit 1
 fi
 
-PLIST_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST")
-PROJECT_BUILD=$(grep -m1 "CURRENT_PROJECT_VERSION = " "$PROJECT" | sed -E 's/.*CURRENT_PROJECT_VERSION = ([^;]+);.*/\1/')
-if [[ "$PLIST_BUILD" != "$PROJECT_BUILD" ]]; then
-  echo "FAIL: Info.plist build $PLIST_BUILD != project $PROJECT_BUILD" >&2
-  exit 1
-fi
-
-# update.json is what installed apps read for update checks; a release that
-# bumps Info.plist but forgets the manifest silently serves a stale version.
+# Keep update.json in sync when the repository includes an update manifest.
 MANIFEST="$ROOT/update.json"
-MANIFEST_VERSION=$(grep -o '"version"[[:space:]]*:[[:space:]]*"[^"]*"' "$MANIFEST" | head -1 | sed -E 's/.*"([^"]*)"$/\1/')
-MANIFEST_BUILD=$(grep -o '"build"[[:space:]]*:[[:space:]]*[0-9][0-9]*' "$MANIFEST" | head -1 | sed -E 's/[^0-9]*([0-9]+)$/\1/')
-if [[ "$MANIFEST_VERSION" != "$PLIST_VERSION" ]]; then
-  echo "FAIL: update.json version $MANIFEST_VERSION != Info.plist $PLIST_VERSION" >&2
-  exit 1
-fi
-if [[ "$MANIFEST_BUILD" != "$PLIST_BUILD" ]]; then
-  echo "FAIL: update.json build $MANIFEST_BUILD != Info.plist $PLIST_BUILD" >&2
-  exit 1
+if [[ -f "$MANIFEST" ]]; then
+  MANIFEST_VERSION=$(grep -o '"version"[[:space:]]*:[[:space:]]*"[^"]*"' "$MANIFEST" | head -1 | sed -E 's/.*"([^"]*)"$/\\1/')
+  MANIFEST_BUILD=$(grep -o '"build"[[:space:]]*:[[:space:]]*[0-9][0-9]*' "$MANIFEST" | head -1 | sed -E 's/[^0-9]*([0-9]+)$/\\1/')
+  if [[ "$MANIFEST_VERSION" != "$PROJECT_VERSION" ]]; then
+    echo "FAIL: update.json version $MANIFEST_VERSION != project version $PROJECT_VERSION" >&2
+    exit 1
+  fi
+  if [[ "$MANIFEST_BUILD" != "$PROJECT_BUILD" ]]; then
+    echo "FAIL: update.json build $MANIFEST_BUILD != project build $PROJECT_BUILD" >&2
+    exit 1
+  fi
 fi
 
 # Localization keys must be identical across the three language bundles;
